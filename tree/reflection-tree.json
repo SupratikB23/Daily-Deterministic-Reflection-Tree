@@ -1,0 +1,429 @@
+{
+  "metadata": {
+    "title": "Daily Reflection Tree",
+    "version": "1.0",
+    "description": "A deterministic end-of-day reflection tool covering three psychological axes: Locus (Victim vs Victor), Orientation (Entitlement vs Contribution), Radius (Self-Centric vs Altrocentric).",
+    "axes": ["axis1:locus", "axis2:orientation", "axis3:radius"]
+  },
+
+  "summary_variants": {
+    "internal|contribution|altro": "Strong agency, genuine giving, awareness of others. That's a complete configuration for a meaningful day.",
+    "internal|contribution|self":  "You operated with agency and gave generously today. The inward focus isn't a problem — it's a foundation. Worth asking tomorrow who else might be in the frame.",
+    "internal|entitlement|altro":  "You felt in control and were aware of others — that's a meaningful pair. The contribution dial is one worth turning.",
+    "internal|entitlement|self":   "Solid agency today. The next layers are about where the energy goes: toward giving rather than expecting, toward others rather than just yourself. That's tomorrow's work.",
+    "external|contribution|altro": "Even without feeling fully in control, you gave to others and thought beyond yourself. That's its own kind of strength.",
+    "external|contribution|self":  "You gave without a strong sense of control, and without much recognition. That's a quiet kind of resilience.",
+    "external|entitlement|altro":  "A hard configuration — feeling neither in control nor valued, while still being aware of others. That tension is worth sitting with rather than resolving too quickly.",
+    "external|entitlement|self":   "An honest picture of a hard day. That's a real place to be. Tomorrow starts fresh."
+  },
+
+  "nodes": [
+
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. Take a breath. This won't take long — just a few questions to help you make sense of your day. There are no right answers here.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "A1_OPEN"
+    },
+
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "Let's start simple. If you had to describe today in one word, what would it be?",
+      "options": ["Productive", "Mixed", "Tough", "Frustrating"],
+      "signals": [],
+      "routing": [],
+      "next": "A1_D1"
+    },
+
+    {
+      "id": "A1_D1",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "A1_OPEN.answer=Productive|Mixed", "target": "A1_Q_HIGH" },
+        { "condition": "A1_OPEN.answer=Tough|Frustrating", "target": "A1_Q_LOW" },
+        { "condition": "default", "target": "A1_Q_LOW" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A1_Q_HIGH",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You described today as '{A1_OPEN.answer}'. When something went well, what do you think made it happen?",
+      "options": [
+        "I had a clear sense of what I needed to do and followed through",
+        "I stayed flexible — things shifted and I adapted",
+        "The right conditions happened to fall into place",
+        "Honestly, I'm not sure — it just came together"
+      ],
+      "signals": ["axis1:internal", "axis1:internal", "axis1:external", "axis1:external"],
+      "routing": [],
+      "next": "A1_D2"
+    },
+
+    {
+      "id": "A1_Q_LOW",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You described today as '{A1_OPEN.answer}'. When things got difficult, what was your first instinct?",
+      "options": [
+        "Figure out what I could still control",
+        "Wait for someone else to step in or the situation to change",
+        "Push through alone, even without a clear path",
+        "Feel stuck — like there wasn't much I could do"
+      ],
+      "signals": ["axis1:internal", "axis1:external", "axis1:internal", "axis1:external"],
+      "routing": [],
+      "next": "A1_D3"
+    },
+
+    {
+      "id": "A1_D2",
+      "parentId": "A1_Q_HIGH",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis1.dominant=internal", "target": "A1_R_INT" },
+        { "condition": "axis1.dominant=external", "target": "A1_R_EXT" },
+        { "condition": "default", "target": "A1_R_INT" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A1_D3",
+      "parentId": "A1_Q_LOW",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis1.dominant=internal", "target": "A1_R_INT" },
+        { "condition": "axis1.dominant=external", "target": "A1_R_EXT" },
+        { "condition": "default", "target": "A1_R_EXT" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A1_R_INT",
+      "parentId": "A1_D2",
+      "type": "reflection",
+      "text": "You stayed in the driver's seat today — even when conditions weren't ideal. That's not luck. It's a way of operating that keeps you from feeling powerless, even on hard days.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_1_2"
+    },
+
+    {
+      "id": "A1_R_EXT",
+      "parentId": "A1_D2",
+      "type": "reflection",
+      "text": "Hard days pull attention outward — to what others did or didn't do, to what circumstances allowed or blocked. That's a natural response. But somewhere in today, you made at least one call. Even a small one. That's worth noticing.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_1_2"
+    },
+
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": "A1_R_INT",
+      "type": "bridge",
+      "text": "Now let's shift — from how you navigated today, to what you gave.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "A2_OPEN"
+    },
+
+    {
+      "id": "A2_OPEN",
+      "parentId": "BRIDGE_1_2",
+      "type": "question",
+      "text": "Think about one interaction you had today. Which of these feels most true?",
+      "options": [
+        "I helped someone with something that wasn't strictly my responsibility",
+        "I felt my effort or contribution wasn't seen or credited",
+        "I did something extra without being asked",
+        "I felt frustrated that others weren't carrying their share"
+      ],
+      "signals": ["axis2:contribution", "axis2:entitlement", "axis2:contribution", "axis2:entitlement"],
+      "routing": [],
+      "next": "A2_D1"
+    },
+
+    {
+      "id": "A2_D1",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis2.dominant=contribution", "target": "A2_Q_CONTRIB" },
+        { "condition": "axis2.dominant=entitlement", "target": "A2_Q_ENTIT" },
+        { "condition": "default", "target": "A2_Q_CONTRIB" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A2_Q_CONTRIB",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "That generosity you described — what was driving it?",
+      "options": [
+        "I saw a need and it felt natural to respond",
+        "It matters to me to be someone people can count on",
+        "I'll be honest — part of me hoped it would be noticed",
+        "I'm not totally sure — maybe habit, maybe something I expected back"
+      ],
+      "signals": ["axis2:contribution", "axis2:contribution", "axis2:entitlement", "axis2:entitlement"],
+      "routing": [],
+      "next": "A2_D2"
+    },
+
+    {
+      "id": "A2_Q_ENTIT",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "When your effort wasn't seen or credited, how did you respond?",
+      "options": [
+        "I kept going — the recognition matters less than doing the work",
+        "I pulled back a bit — it's hard to extend effort when it goes unseen",
+        "I brought it up directly — I think it's worth naming",
+        "I stayed quiet but found it hard to let go of"
+      ],
+      "signals": ["axis2:contribution", "axis2:entitlement", "axis2:contribution", "axis2:entitlement"],
+      "routing": [],
+      "next": "A2_D3"
+    },
+
+    {
+      "id": "A2_D2",
+      "parentId": "A2_Q_CONTRIB",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis2.dominant=contribution", "target": "A2_R_CONTRIB" },
+        { "condition": "axis2.dominant=entitlement", "target": "A2_R_ENTIT" },
+        { "condition": "default", "target": "A2_R_CONTRIB" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A2_D3",
+      "parentId": "A2_Q_ENTIT",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis2.dominant=contribution", "target": "A2_R_CONTRIB" },
+        { "condition": "axis2.dominant=entitlement", "target": "A2_R_ENTIT" },
+        { "condition": "default", "target": "A2_R_ENTIT" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A2_R_CONTRIB",
+      "parentId": "A2_D2",
+      "type": "reflection",
+      "text": "Discretionary effort — giving beyond what the role requires — is what separates people who fill seats from people who build something. You did that today. Quietly or not.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_2_3"
+    },
+
+    {
+      "id": "A2_R_ENTIT",
+      "parentId": "A2_D2",
+      "type": "reflection",
+      "text": "Wanting your work to be seen and valued is human. Nothing wrong with it. The sharper question: does the meaning of what you did depend on someone else acknowledging it — or is some of that meaning already present, independent of the credit?",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_2_3"
+    },
+
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": "A2_R_CONTRIB",
+      "type": "bridge",
+      "text": "Now let's zoom out one more step — from what you gave, to who else was in the picture today.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "A3_OPEN"
+    },
+
+    {
+      "id": "A3_OPEN",
+      "parentId": "BRIDGE_2_3",
+      "type": "question",
+      "text": "When you think about today's biggest challenge, who comes to mind?",
+      "options": [
+        "Mainly me — it was my problem to figure out",
+        "My team — we were all navigating it together",
+        "A specific colleague who had it harder than me today",
+        "The people we ultimately serve — the customer or end user"
+      ],
+      "signals": ["axis3:self", "axis3:altro", "axis3:altro", "axis3:altro"],
+      "routing": [],
+      "next": "A3_D1"
+    },
+
+    {
+      "id": "A3_D1",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis3.dominant=self", "target": "A3_Q_SELF" },
+        { "condition": "axis3.dominant=altro", "target": "A3_Q_ALTRO" },
+        { "condition": "default", "target": "A3_Q_SELF" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A3_Q_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "Staying focused on your own work has real value. Did anything outside your immediate tasks cross your mind today?",
+      "options": [
+        "Not really — I was heads-down and that served me well",
+        "I noticed something with a colleague but didn't pursue it",
+        "I found myself thinking about how my work connects to something bigger",
+        "I checked in on someone, even though it wasn't my responsibility"
+      ],
+      "signals": ["axis3:self", "axis3:altro", "axis3:altro", "axis3:altro"],
+      "routing": [],
+      "next": "A3_D2"
+    },
+
+    {
+      "id": "A3_Q_ALTRO",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You were already thinking beyond yourself today. When you trace the ripple of your work further out — who benefits, even indirectly?",
+      "options": [
+        "Honestly, I haven't traced it that far",
+        "My immediate team, definitely",
+        "The customer or end user, eventually",
+        "Something larger — a mission, a community, a system"
+      ],
+      "signals": ["axis3:self", "axis3:altro", "axis3:altro", "axis3:altro"],
+      "routing": [],
+      "next": "A3_D3"
+    },
+
+    {
+      "id": "A3_D2",
+      "parentId": "A3_Q_SELF",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis3.dominant=self", "target": "A3_R_SELF" },
+        { "condition": "axis3.dominant=altro", "target": "A3_R_ALTRO" },
+        { "condition": "default", "target": "A3_R_SELF" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A3_D3",
+      "parentId": "A3_Q_ALTRO",
+      "type": "decision",
+      "text": "",
+      "options": [],
+      "signals": [],
+      "routing": [
+        { "condition": "axis3.dominant=self", "target": "A3_R_SELF" },
+        { "condition": "axis3.dominant=altro", "target": "A3_R_ALTRO" },
+        { "condition": "default", "target": "A3_R_ALTRO" }
+      ],
+      "next": null
+    },
+
+    {
+      "id": "A3_R_SELF",
+      "parentId": "A3_D2",
+      "type": "reflection",
+      "text": "Focused effort has real value — the world needs people who stay in their lane and do it with care. And there's almost always a thread connecting your work to someone else's experience, even when it's invisible from where you're standing.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_3_SUM"
+    },
+
+    {
+      "id": "A3_R_ALTRO",
+      "parentId": "A3_D2",
+      "type": "reflection",
+      "text": "You're already doing one of the harder things in organizational life: remembering that you're part of something. That orientation — past the task, past yourself — is what gives work the texture of meaning rather than just completion.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "BRIDGE_3_SUM"
+    },
+
+    {
+      "id": "BRIDGE_3_SUM",
+      "parentId": "A3_R_ALTRO",
+      "type": "bridge",
+      "text": "Let's bring it together.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "SUMMARY"
+    },
+
+    {
+      "id": "SUMMARY",
+      "parentId": "BRIDGE_3_SUM",
+      "type": "summary",
+      "text": "Today you described as '{A1_OPEN.answer}'.\n\nOn agency, you leaned {axis1.dominant}.\nOn contribution, you leaned {axis2.dominant}.\nOn your radius of concern, you leaned {axis3.dominant}.\n\n{summary_note}",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": "END"
+    },
+
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "See you tomorrow.",
+      "options": [],
+      "signals": [],
+      "routing": [],
+      "next": null
+    }
+
+  ]
+}
